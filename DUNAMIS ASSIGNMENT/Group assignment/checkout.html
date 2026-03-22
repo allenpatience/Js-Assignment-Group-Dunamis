@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dunamis Baby Store — Checkout</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🍼</span>
+        Dunamis Baby Store
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="Home.html"  >Home</a></li>
+        <li><a href="checkout.html">Categories</a></li>
+        <li><a href="cart.html">Shop</a></li>
+      </ul>
+
+      <a href="cart.html" class="nav-cart">
+        🛒 Cart <span class="cart-count">0</span>
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <div class="page-hero">
+    <h1>📦 Checkout</h1>
+    <p>Fill in your delivery details to complete your order.</p>
+  </div>
+
+  <!-- ===== CHECKOUT CONTENT ===== -->
+  <div class="checkout-page">
+
+    <!-- Left: Checkout Form -->
+    <div class="checkout-form-wrap">
+      <h2>Delivery Information</h2>
+      <p>All fields marked <span style="color:var(--primary-dark)">*</span> are required.</p>
+
+      <!--
+        This form is validated entirely by JavaScript (no HTML5 required attributes used).
+        JavaScript uses:
+          - document.getElementById()  — to access each input field
+          - addEventListener("submit") — to intercept form submission
+          - try...catch                — to handle errors during validation
+          - regex                      — to validate email and phone number format
+          - classList.add/remove       — to toggle error/valid states on inputs
+          - innerHTML                  — to display error messages below fields
+          - localStorage.removeItem() — to clear cart on successful order
+      -->
+      <form id="checkoutForm" novalidate>
+
+        <!-- Full Name -->
+        <div class="form-group">
+          <label for="fullName">Full Name <span>*</span></label>
+          <input
+            type="text"
+            id="fullName"
+            name="fullName"
+            placeholder="e.g. Nakamya Sarah"
+            autocomplete="name"
+          />
+          <span class="field-error" id="fullNameError">Full name is required.</span>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label for="email">Email Address <span>*</span></label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="e.g. sarah@example.com"
+            autocomplete="email"
+          />
+          <span class="field-error" id="emailError">A valid email address is required.</span>
+        </div>
+
+        <!-- Phone & City (two columns) -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="phone">Phone Number <span>*</span></label>
+            <input
+              type="tel"
+              id="phone"
+              name="phone"
+              placeholder="e.g. 0700 123456"
+              autocomplete="tel"
+            />
+            <span class="field-error" id="phoneError">A valid phone number is required.</span>
+          </div>
+          <div class="form-group">
+            <label for="city">City / Town</label>
+            <input
+              type="text"
+              id="city"
+              name="city"
+              placeholder="e.g. Kampala"
+              autocomplete="address-level2"
+            />
+          </div>
+        </div>
+
+        <!-- Delivery Address -->
+        <div class="form-group">
+          <label for="address">Delivery Address <span>*</span></label>
+          <textarea
+            id="address"
+            name="address"
+            placeholder="e.g. Plot 45, Bukoto Street, Kampala"
+            autocomplete="street-address"
+          ></textarea>
+          <span class="field-error" id="addressError">Please enter a complete delivery address.</span>
+        </div>
+
+        <!-- Order Notes (optional) -->
+        <div class="form-group">
+          <label for="notes">Order Notes <small style="font-weight:400;color:var(--text-muted)">(optional)</small></label>
+          <textarea
+            id="notes"
+            name="notes"
+            placeholder="Any special instructions for your delivery?"
+            rows="2"
+          ></textarea>
+        </div>
+
+        <!-- Submit Button -->
+        <button type="submit" class="submit-btn">
+          Place Order 🎉
+        </button>
+
+      </form>
+    </div>
+
+    <!-- Right: Order Summary Sidebar -->
+    <div class="checkout-summary">
+      <h3>Your Order</h3>
+
+      <!--
+        Order summary populated dynamically by JS:
+          - getCart() reads localStorage
+          - forEach loop builds co-item elements using innerHTML
+          - Total calculated and inserted via innerHTML
+      -->
+      <div id="coItems">
+        <!-- Populated by script.js initCheckoutPage() -->
+      </div>
+
+      <hr class="co-divider" />
+
+      <div class="co-total">
+        <span class="label">Total (incl. shipping)</span>
+        <span class="value" id="coTotal">UGX 0</span>
+      </div>
+
+      <div style="margin-top:1.2rem; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
+        🚚 Shipping: UGX 15,000<br>
+        📦 Estimated delivery: 1–3 business days<br>
+        💳 Payment on delivery
+      </div>
+
+      <a href="cart.html" class="continue-btn" style="margin-top:1.2rem; display:block; text-align:center;">
+        ← Back to Cart
+      </a>
+    </div>
+
+  </div>
+
+  <!-- ===== SUCCESS MODAL ===== -->
+  <!--
+    Modal shown after successful order placement.
+    JavaScript:
+      - getElementById("successModal")  — to access and show it
+      - classList.add("active")         — to make it visible
+      - addEventListener on modalBtn    — to redirect back home
+  -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal">
+      <div class="modal-icon">🎉</div>
+      <h2>Order Placed!</h2>
+      <p>
+        Thank you for shopping at <strong>Dunamis Baby Store</strong>!
+        Your order has been received and will be delivered within 1–3 business days.
+      </p>
+      <button class="btn btn-primary" id="modalBtn" style="width:100%;justify-content:center;">
+        Continue Shopping 🛍️
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">🍼 Dunamis Baby Store</div>
+        <p>Bringing joy, comfort and safety to your baby's world. Premium baby products delivered with love across Uganda.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Toys</a></li>
+          <li><a href="#">Fashion</a></li>
+          <li><a href="#">Feeding</a></li>
+          <li><a href="#">Bath</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Dunamis Baby Store. All rights reserved. | Makerere University Business School
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

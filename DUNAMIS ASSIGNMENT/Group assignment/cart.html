@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dunamis Baby Store — Cart</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🍼</span>
+        Dunamis Baby Store
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="Home.html"  >Home</a></li>
+        <li><a href="checkout.html">Categories</a></li>
+        <li><a href="cart.html">Shop</a></li>
+      </ul>
+
+      <a href="cart.html" class="nav-cart active">
+        🛒 Cart <span class="cart-count">0</span>
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- ===== PAGE HERO ===== -->
+  <div class="page-hero">
+    <h1>🛒 Your Cart</h1>
+    <p>Review your items before proceeding to checkout.</p>
+  </div>
+
+  <!-- ===== CART CONTENT ===== -->
+  <div class="cart-page">
+
+    <!-- Left: Cart Items (built dynamically by JS) -->
+    <div>
+      <!--
+        Cart items are rendered here by JavaScript using:
+          - createElement("div")  — creates each cart-item div
+          - innerHTML             — sets the item's HTML (name, image, price, controls)
+          - appendChild()         — adds each item to this container
+          - addEventListener()    — attaches click events to qty & remove buttons
+          - localStorage          — reads saved cart data on page load
+      -->
+      <div id="cartItems">
+        <!-- Populated by script.js initCartPage() -->
+      </div>
+    </div>
+
+    <!-- Right: Order Summary -->
+    <div class="order-summary">
+      <h2>Order Summary</h2>
+
+      <!-- Summary items list (populated by JS) -->
+      <div id="summaryItems"></div>
+
+      <div class="summary-row">
+        <span class="label">Subtotal</span>
+        <span class="value" id="summarySubtotal">UGX 0</span>
+      </div>
+      <div class="summary-row">
+        <span class="label">Shipping</span>
+        <span class="value" id="summaryShipping">UGX 15,000</span>
+      </div>
+      <div class="summary-row total">
+        <span class="label">Total</span>
+        <span class="value" id="summaryTotal">UGX 0</span>
+      </div>
+
+      <!-- Checkout button — validated by JS (prevents empty cart checkout) -->
+      <button class="checkout-btn" id="checkoutBtn">
+        Proceed to Checkout →
+      </button>
+
+      <a href="index.html" class="continue-btn">← Continue Shopping</a>
+    </div>
+
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">🍼 Dunamis Baby Store</div>
+        <p>Bringing joy, comfort and safety to your baby's world. Premium baby products delivered with love across Uganda.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Toys</a></li>
+          <li><a href="#">Fashion</a></li>
+          <li><a href="#">Feeding</a></li>
+          <li><a href="#">Bath</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Dunamis Baby Store. All rights reserved. | Makerere University Business School
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

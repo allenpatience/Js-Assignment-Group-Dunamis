@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dunamis Baby Store — Home</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <div class="nav-inner">
+
+      <a href="index.html" class="nav-logo">
+        <span class="logo-icon">🍼</span>
+        Dunamis Baby Store
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="Home.html" >Home</a></li>
+        <li><a href="checkout.html">Categories</a></li>
+        <li><a href="cart.html">Shop</a></li>
+      </ul>
+
+      <a href="cart.html" class="nav-cart">
+        🛒 Cart <span class="cart-count">0</span>
+      </a>
+
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">✨ Uganda's #1 Baby Shop</div>
+      <h1>Everything Your <span>Little One</span> Needs</h1>
+      <p>
+        Discover a world of joy with our carefully curated range of baby toys, fashion, feeding essentials,
+        and bath products — all designed with love and safety in mind.
+      </p>
+      <div class="hero-btns">
+        <a href="#products" class="btn btn-primary">Shop Now 🛍️</a>
+        <a href="#categories" class="btn btn-outline">Browse Categories</a>
+      </div>
+    </div>
+    <div class="hero-floats">
+      <div class="hero-float"><span>🚚</span><span>Free Delivery over UGX 150k</span></div>
+      <div class="hero-float"><span>🔒</span><span>Safe &amp; Secure Payment</span></div>
+      <div class="hero-float"><span>❤️</span><span>100% Baby Safe Products</span></div>
+    </div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories-section" id="categories">
+    <div class="categories-inner">
+      <h2 class="section-title">Shop by <span>Category</span></h2>
+      <div class="categories-grid">
+
+        <div class="category-card toys" data-category="toys">
+          <div class="category-icon">🧸</div>
+          <h3>Toys</h3>
+          <p>Fun &amp; educational playtime essentials</p>
+        </div>
+
+        <div class="category-card fashion" data-category="fashion">
+          <div class="category-icon">👗</div>
+          <h3>Fashion</h3>
+          <p>Adorable clothing for every little star</p>
+        </div>
+
+        <div class="category-card feeding" data-category="feeding">
+          <div class="category-icon">🍼</div>
+          <h3>Feeding</h3>
+          <p>Bottles, spoons &amp; weaning essentials</p>
+        </div>
+
+        <div class="category-card bath" data-category="bath">
+          <div class="category-icon">🛁</div>
+          <h3>Bath</h3>
+          <p>Gentle washes, tubs &amp; towels</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SEARCH & FILTER ===== -->
+  <div class="shop-controls" id="products">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <!-- Search input — filtered via JavaScript on every keystroke -->
+      <input type="text" id="searchInput" placeholder="Search for a product…" autocomplete="off" />
+    </div>
+    <div class="filter-tabs">
+      <!-- Filter buttons — each has a data-category attribute read by JavaScript -->
+      <button class="filter-btn active" data-category="all">All</button>
+      <button class="filter-btn" data-category="toys">🧸 Toys</button>
+      <button class="filter-btn" data-category="fashion">👗 Fashion</button>
+      <button class="filter-btn" data-category="feeding">🍼 Feeding</button>
+      <button class="filter-btn" data-category="bath">🛁 Bath</button>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCTS SECTION ===== -->
+  <section class="products-section">
+    <div class="section-header">
+      <h2 class="section-title">Our <span>Products</span></h2>
+      <!-- Product count updated dynamically by JS -->
+      <span class="product-count" id="productCount"></span>
+    </div>
+
+    <!--
+      Product images are placed using HTML <img> tags inside each product card.
+      The product cards themselves are generated dynamically by JavaScript
+      using the products array in script.js.
+      Images are referenced from the /images/ folder.
+
+      Product image references in products array (script.js):
+        toys/     → teddy-bear.jpg, activity-gym.jpg, stacking-rings.jpg
+        fashion/  → floral-romper.jpg, baby-booties.jpg, newborn-set.jpg
+        feeding/  → feeding-bottles.jpg, food-processor.jpg, weaning-spoons.jpg
+        bath/     → bath-tub.jpg, baby-wash.jpg, hooded-towel.jpg
+
+      Each img tag uses:
+        src="${product.image}"  — path set in JS products array
+        alt="${product.name}"   — accessible alt text
+        onerror="..."           — fallback to placeholder on missing image
+    -->
+
+    <!-- Product grid — populated dynamically by JavaScript DOM manipulation -->
+    <div class="product-grid" id="productGrid">
+      <!-- Cards are inserted here by script.js using createElement & appendChild -->
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <div class="nav-logo">🍼 Dunamis Baby Store</div>
+        <p>Bringing joy, comfort and safety to your baby's world. Premium baby products delivered with love across Uganda.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Toys</a></li>
+          <li><a href="#">Fashion</a></li>
+          <li><a href="#">Feeding</a></li>
+          <li><a href="#">Bath</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2025 Dunamis Baby Store. All rights reserved. | Makerere University Business School
+    </div>
+  </footer>
+
+  <!-- Toast container injected by JS -->
+
+  <script src="js/script.js"></script>
+</body>
+</html>
